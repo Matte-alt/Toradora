@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Noto+Serif+JP:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0d0010;
+    color: #eee;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: brightness(0.4) saturate(1.3);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(140,0,60,0.6) 0%, rgba(0,0,0,0.1) 60%),
+                linear-gradient(to top, rgba(13,0,16,1) 0%, transparent 50%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(0deg,transparent,transparent 22px,rgba(255,255,255,0.03) 22px,rgba(255,255,255,0.03) 23px);
+  }
+  .hero-kanji {
+    position: absolute; top: 14px; right: 18px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 44px; color: rgba(255,255,255,0.12);
+    line-height: 1; letter-spacing: 6px;
+    writing-mode: vertical-rl;
+    text-shadow: 0 0 20px rgba(233,69,96,0.3);
+  }
+  .taiga {
+    position: absolute; right: 8px; bottom: 0;
+    height: 255px; object-fit: contain;
+    filter: drop-shadow(-6px 0 16px rgba(233,69,96,0.4));
+  }
+  .hero-content {
+    position: absolute; bottom: 20px; left: 24px;
+  }
+  .hero-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 11px; color: rgba(233,69,96,0.9);
+    letter-spacing: 4px; margin-bottom: 6px;
+  }
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 34px; font-weight: 700; color: #fff;
+    text-shadow: 0 2px 20px rgba(233,69,96,0.5);
+    line-height: 1;
+  }
+  .hero-sub {
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    margin-top: 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .hero-dot { width: 3px; height: 3px; border-radius: 50%; background: #e94560; }
+  .hero-accent {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, #e94560, #ff8fab, transparent);
+  }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  /* SECTION DIVIDER */
+  .sec-divider {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .sec-divider-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, #e9456033, transparent);
+  }
+  .sec-divider-label {
+    font-size: 10px; color: #e94560; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 700;
+  }
+
+  /* EPISODE GRID */
+  .episode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .ep-btn {
+    position: relative;
+    background: #130018;
+    border: 1px solid #2a0035;
+    color: #eee;
+    border-radius: 10px;
+    padding: 12px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .ep-btn::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, #e94560, #ff8fab);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .ep-btn:hover {
+    background: #1f0028;
+    border-color: #e94560;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(233,69,96,0.25);
+  }
+  .ep-btn:hover::after { opacity: 1; }
+  .ep-btn.active {
+    background: #2a0035;
+    border-color: #e94560;
+    box-shadow: 0 0 16px rgba(233,69,96,0.3);
+  }
+  .ep-btn.active::after { opacity: 1; }
+
+  .ep-number {
+    font-size: 22px;
+    font-weight: 900;
+    display: block;
+    color: #e94560;
+  }
+  .ep-btn.active .ep-number { color: #ff8fab; }
+  .ep-sub { font-size: 10px; color: rgba(255,255,255,0.3); display: block; margin-top: 1px; }
+  .ova-pill {
+    font-size: 9px; background: #e94560; color: #fff;
+    border-radius: 4px; padding: 1px 6px;
+    display: inline-block; margin-top: 3px; font-weight: 700;
+  }
+
+  /* PLAYER */
+  .player-section {
+    background: #0d0010;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #2a0035;
+    box-shadow: 0 0 40px rgba(233,69,96,0.1);
+  }
+
+  .player-header {
+    background: linear-gradient(135deg, #1f0028, #130018);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #2a0035;
+  }
+
+  .player-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #e94560;
+    box-shadow: 0 0 8px #e94560;
+    flex-shrink: 0;
+  }
+
+  .player-header span {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .player-badge {
+    background: #e9456022;
+    color: #e94560;
+    border: 1px solid #e9456055;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .open-btn {
+    margin-left: auto;
+    background: linear-gradient(135deg, #e94560, #c2185b);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 12px rgba(233,69,96,0.4);
+  }
+  .open-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(233,69,96,0.6);
+  }
+
+  .player-note {
+    padding: 36px 20px;
+    text-align: center;
+    color: rgba(255,255,255,0.2);
+    font-size: 14px;
+  }
+  .player-note .icon { font-size: 36px; margin-bottom: 10px; opacity: 0.4; }
+
+  .copy-section {
+    padding: 14px 16px;
+    background: #0a000e;
+    border-top: 1px solid #2a0035;
+  }
+
+  .copy-label {
+    font-size: 10px;
+    color: rgba(233,69,96,0.6);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .copy-row { display: flex; gap: 8px; }
+
+  .copy-input {
+    flex: 1;
+    background: #130018;
+    border: 1px solid #2a0035;
+    color: rgba(255,255,255,0.5);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-family: monospace;
+  }
+
+  .copy-btn {
+    background: #1f0028;
+    color: #e94560;
+    border: 1px solid #e9456044;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: #2a0035; border-color: #e94560; }
+
+  .hint {
+    font-size: 10px; color: rgba(255,255,255,0.2);
+    text-align: center; margin-top: 10px; letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img class="hero-bg" src="https://m.media-amazon.com/images/S/pv-target-images/22229a4a8b90ab68ad56a62526d599465d2d0d8d0afe53a3ba6f5b492643b6ea._BR-6_AC_SX720_FMjpg_.jpg" alt="Toradora fondo"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-kanji">とらドラ</div>
+  <img class="taiga" src="https://cdn.custom-cursor.com/packs/4208/anime-toradora-taiga-aisaka-and-tiger-pack.png" alt="Taiga"/>
+  <div class="hero-content">
+    <div class="hero-jp">とらドラ！</div>
+    <div class="hero-title">Toradora!</div>
+    <div class="hero-sub">
+      <span class="hero-dot"></span>BD Castellano
+      <span class="hero-dot"></span>26 episodios
+      <span class="hero-dot"></span>Doblaje oficial
+    </div>
+  </div>
+  <div class="hero-accent"></div>
+</div>
+
+<div class="container">
+  <div class="sec-divider">
+    <div class="sec-divider-line"></div>
+    <div class="sec-divider-label">Episodios</div>
+    <div class="sec-divider-line" style="background:linear-gradient(to left,#e9456033,transparent)"></div>
+  </div>
+  <div class="episode-grid" id="epGrid"></div>
+  <div class="player-section">
+    <div class="player-header">
+      <div class="player-dot"></div>
+      <span id="playerTitle">Selecciona un episodio</span>
+      <span class="player-badge" id="playerBadge" style="display:none">EP</span>
+      <button class="open-btn" id="openBtn" style="display:none" onclick="openCurrent()">▶ Ver en Drive</button>
+    </div>
+    <div class="player-note" id="playerNote">
+      <div class="icon">🐯</div>
+      <div>Doble click para abrir · Click para ver el link</div>
+    </div>
+    <div class="copy-section" id="copySection" style="display:none">
+      <div class="copy-label">Link del episodio</div>
+      <div class="copy-row">
+        <input class="copy-input" id="linkInput" readonly />
+        <button class="copy-btn" id="copyBtn" onclick="copyLink()">Copiar</button>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Doble click = abrir en Drive &nbsp;·&nbsp; Click = copiar link</p>
+</div>
+
+<script>
+const episodes = [
+  "https://drive.google.com/file/d/16KGoFaD1Ie_OioaQIvdI-nIaghm2YF3K/view?usp=drive_link",
+  "https://drive.google.com/file/d/1BPTsUbE5HJ1x-Gl7lnY2dOKX1Zrbyh3V/view?usp=drive_link",
+  "https://drive.google.com/file/d/1j1LM3i1QMA4QknhmrKUR_uwthGFUSz1n/view?usp=drive_link",
+  "https://drive.google.com/file/d/1a9Gpd7vbAjWIY5jJOGY7ZG7lH1lHdQXu/view?usp=drive_link",
+  "https://drive.google.com/file/d/1wQuST_WuRyJFao9jZIHYDIX-jdQVeDWX/view?usp=drive_link",
+  "https://drive.google.com/file/d/1sB-jYATWAsvoRulx4a9Z-A_uN97WGal7/view?usp=drive_link",
+  "https://drive.google.com/file/d/1RGSL3Pst6MP3WQeO92PNJ477d1-keoXN/view?usp=drive_link",
+  "https://drive.google.com/file/d/1Yc8H4zNzIM66r4EUN0aokt0zvTgdY_EG/view?usp=drive_link",
+  "https://drive.google.com/file/d/1AyrR1MMfhm8DxVsUfe_9LGtor3NUII6e/view?usp=drive_link",
+  "https://drive.google.com/file/d/1eVp9PjgGXNqorl1oiXB0XZgQDzzBDNqV/view?usp=drive_link",
+  "https://drive.google.com/file/d/1brF5E5HxrUH8DukxzuGVOpGzjQMszH4L/view?usp=drive_link",
+  "https://drive.google.com/file/d/14iDmHcSP5u1KsjagS67yRS9HZC4_ZZXX/view?usp=drive_link",
+  "https://drive.google.com/file/d/17KBM8ga7OV83jD0DAxeb9S5R1HG50G_y/view?usp=drive_link",
+  "https://drive.google.com/file/d/1R3PDhHbBZlWr7LiGdyClqoz-C4Lpoiz4/view?usp=drive_link",
+  "https://drive.google.com/file/d/1G6sGrLJ8ml5sGHbRBywvsII24NvffeKb/view?usp=drive_link",
+  "https://drive.google.com/file/d/17Id2S1hgTLTyTUxF9afSKdWt0SdFpstN/view?usp=drive_link",
+  "https://drive.google.com/file/d/1J1VXGnQkfeidc87k8s4gzHbPRfg-GhTg/view?usp=drive_link",
+  "https://drive.google.com/file/d/1HAXY_rxFhcm6UJXPbP2uT6d6j19975QZ/view?usp=drive_link",
+  "https://drive.google.com/file/d/1pLo3Rakad-kPv01SoSEFJb5eLL1Nq4KI/view?usp=drive_link",
+  "https://drive.google.com/file/d/1P-ziqLE054O_AXJSvtH_NcSAXbQBGZfe/view?usp=drive_link",
+  "https://drive.google.com/file/d/1JcMAOXzgiUFGZ0qY1CtZzEF2Kc3hJ9Kd/view?usp=drive_link",
+  "https://drive.google.com/file/d/1ST1L-V4I7hFnkiLimT3QM462ZY5l-Mi6/view?usp=drive_link",
+  "https://drive.google.com/file/d/1G8LIuMbpPQEKwJk7xBnrKbHT4xPqowqw/view?usp=drive_link",
+  "https://drive.google.com/file/d/1I5shD-buUdMxabv10GOMcIol_2s0ZokE/view?usp=drive_link",
+  "https://drive.google.com/file/d/1XxglzTDA4fGtWGQWBCf1ed6k9FbnHNTk/view?usp=drive_link",
+  "https://drive.google.com/file/d/1ugCpg3jWOh1QRteX5wjWmtsRPPO08L7P/view?usp=drive_link"
+];
+
+let currentEp = null;
+let lastClick = 0;
+let lastEp = -1;
+
+const grid = document.getElementById('epGrid');
+episodes.forEach((url, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'ep-btn';
+  btn.id = `ep-${i}`;
+  const isOva = i === 25;
+  btn.innerHTML = `<span class="ep-number">${i+1}</span>${isOva ? '<span class="ova-pill">OVA</span>' : '<span class="ep-sub">ep</span>'}`;
+  btn.onclick = () => {
+    const now = Date.now();
+    if (lastEp === i && now - lastClick < 400) {
+      window.open(episodes[i], '_blank');
+    } else {
+      selectEp(i);
+    }
+    lastClick = now;
+    lastEp = i;
+  };
+  grid.appendChild(btn);
+});
+
+function selectEp(i) {
+  if (currentEp !== null) {
+    document.getElementById(`ep-${currentEp}`).classList.remove('active');
+  }
+  currentEp = i;
+  document.getElementById(`ep-${i}`).classList.add('active');
+  const isOva = i === 25;
+  document.getElementById('playerTitle').textContent = isOva ? 'Episodio 26 — OVA' : `Episodio ${i+1}`;
+  document.getElementById('playerBadge').textContent = isOva ? 'OVA' : `EP ${i+1}`;
+  document.getElementById('playerBadge').style.display = 'inline';
+  document.getElementById('openBtn').style.display = 'inline';
+  document.getElementById('playerNote').style.display = 'none';
+  document.getElementById('copySection').style.display = 'block';
+  document.getElementById('linkInput').value = episodes[i];
+}
+
+function openCurrent() {
+  if (currentEp !== null) window.open(episodes[currentEp], '_blank');
+}
+
+function copyLink() {
+  const input = document.getElementById('linkInput');
+  navigator.clipboard.writeText(input.value).catch(() => {
+    input.select();
+    document.execCommand('copy');
+  });
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = '✓ Copiado';
+  setTimeout(() => btn.textContent = 'Copiar', 2000);
+}
+</script>
+</body>
+</html>
